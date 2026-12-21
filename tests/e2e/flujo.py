@@ -46,6 +46,29 @@ def power(page):
     check('botón: apaga', True)
 
 
+VIEW_FITS = "(() => { const view = document.querySelector('.view'); return view.scrollHeight <= view.clientHeight })()"
+# un <input type=time> recortado no lo delata scrollWidth: se compara con su ancho natural, medido en un clon
+TIMES_CLIPPED = """() => [...document.querySelectorAll('.sched-row input[type=time]')].filter((input) => {
+  const clone = input.cloneNode()
+  clone.style.cssText = 'position:absolute;visibility:hidden;width:max-content'
+  input.parentElement.appendChild(clone)
+  const natural = clone.offsetWidth
+  clone.remove()
+  return input.offsetWidth < natural
+}).length"""
+
+
+def default_size(page):
+    """Al tamaño con que abre, Inicio y Horario caben sin desplazarse y las horas se leen enteras."""
+    check('tamaño inicial: Inicio cabe sin barra de desplazamiento', page.evaluate(f'() => {VIEW_FITS}'))
+    page.click('[data-view="schedule"]')
+    page.wait_for_selector('.sched-row input[type=time]')
+    check('tamaño inicial: Horario cabe sin barra de desplazamiento', page.evaluate(f'() => {VIEW_FITS}'))
+    clipped = page.evaluate(TIMES_CLIPPED)
+    check('horario: las horas se ven enteras', clipped == 0, f'{clipped} campos recortados')
+    page.click('[data-view="home"]')
+
+
 def schedule(page):
     page.click('[data-view="schedule"]')
     page.wait_for_selector('#schedule-enabled')
@@ -123,6 +146,7 @@ def main():
     home = prepare_profile({'language': 'es', 'theme': 'dark'})
     with running_app(home) as (page, process):
         first_use(page)
+        default_size(page)
         power(page)
         schedule(page)
         settings(page)

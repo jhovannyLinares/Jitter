@@ -21,8 +21,9 @@ const CSP = isDev
   ? "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' ws: http://localhost:*"
   : "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"
 
-/** Ventana de la maqueta (lámina 4): 440×600, mínimo 400×540. */
-const WINDOW_SIZE = { width: 440, height: 600, minWidth: 400, minHeight: 540 }
+/** Ventana de la maqueta (lámina 4), medida en contenido (useContentSize): el marco de Windows no le resta.
+ *  El ancho mínimo es el que deja leer las horas enteras en la fila de horario («Wednesday» + dos campos con a. m.). */
+const WINDOW_SIZE = { width: 460, height: 620, minWidth: 450, minHeight: 540 }
 const SPLASH_TIMEOUT_MS = 20_000
 const TICK_MS = 1_000
 const LOG_TAIL_LINES = 200
@@ -149,6 +150,7 @@ function registerIpc(): void {
 function createWindow(backgroundColor: string, visible: boolean): void {
   mainWindow = new BrowserWindow({
     ...WINDOW_SIZE,
+    useContentSize: true,
     backgroundColor,
     title: 'Jitter',
     icon: logoPath,

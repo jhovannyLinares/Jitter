@@ -10,7 +10,7 @@
 /* hueco del logo: todavía no hay logo del diseñador */
 .mq-logo { outline: 1px dashed var(--muted); outline-offset: -1px; border-radius: 22%; }
 /* propio de esta app (irá a su styles.css): ventana chica, botón de encendido, filas de horario */
-#app { width: 440px; height: 600px; }
+#app { width: 460px; height: 620px; }
 .win .view { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
 .win .view-tabs { justify-content: center; }
 .win .power-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding-top: 6px; }
@@ -33,7 +33,7 @@
 .win .check input { margin-top: 1px; }
 .win .check small { display: block; color: var(--muted); font-size: var(--fs-sm); }
 .win .inline-num { width: 52px; height: 26px; padding: 0 6px; text-align: center; }
-.win .sched-row { display: grid; grid-template-columns: 112px 1fr auto 1fr; gap: 8px; align-items: center; }
+.win .sched-row { display: grid; grid-template-columns: 96px 1fr auto 1fr; gap: 8px; align-items: center; }
 .win .sched-row input[type='time'] { height: 28px; padding: 0 6px; min-width: 0; }
 .win .sched-row.off { opacity: 0.45; }
 .win .stats { padding: 0; }
@@ -67,7 +67,7 @@
       <dt>Nivel</dt><dd>Diseño final</dd>
       <dt>Fase</dt><dd>0.1.0 · construido</dd>
       <dt>Spec</dt><dd>README.md · tests/</dd>
-      <dt>Ventana</dt><dd>440×600 · mín 400×540</dd>
+      <dt>Ventana</dt><dd>460×620 de contenido · mín 450×540</dd>
       <dt>Fecha</dt><dd>2026-11-09</dd>
     </dl>
   </header>
@@ -152,7 +152,7 @@
 
   <!-- ============ 4 · PROTOTIPO ============ -->
   <section class="mq-sheet" id="prototipo">
-    <div class="mq-sheet-head"><span class="mq-no">LÁMINA 4</span><h2>Prototipo navegable</h2><span class="mq-seal built">Construido</span><span class="mq-src">440 × 600 · se desplaza de lado en pantallas angostas</span></div>
+    <div class="mq-sheet-head"><span class="mq-no">LÁMINA 4</span><h2>Prototipo navegable</h2><span class="mq-seal built">Construido</span><span class="mq-src">460 × 620 · se desplaza de lado en pantallas angostas</span></div>
     <p class="mq-lede">El botón redondo enciende y apaga. Debajo se elige hasta cuándo. Horario lo enciende y apaga solo por días y horas; Configuración fija cada cuánto simula actividad y cómo. Los menús, el tema y los diálogos funcionan. Cerrar la ventana no apaga nada: la app sigue en la bandeja (lámina 6).</p>
     <div class="mq-proto-bar">
       <button type="button" class="mq-btn small" data-scenario="sample">Encendida 1 h</button>
